@@ -22,7 +22,7 @@ using ResoniteHotReloadLib;
 namespace RSEPostExtensions;
 
 public partial class RSEPostExtensions : ResoniteMod {
-	internal const string VERSION_CONSTANT = "5.2.0"; //Changing the version here updates it in all locations needed
+	internal const string VERSION_CONSTANT = "5.2.1"; //Changing the version here updates it in all locations needed
 	public override string Name => "RSEPostExtensions";
 	public override string Author => "Noble";
 	public override string Version => VERSION_CONSTANT;
@@ -1086,7 +1086,7 @@ public partial class RSEPostExtensions : ResoniteMod {
 
 		foreach (string identity in identities) {
 			string[] identityParts = identity.Split('?');
-			string handle = identityParts[0];
+			string handle = identityParts[0].TrimStart('@');
 			if (identityParts.Length <= 1) {
 				menu.AddItem($"Missing app password for {handle}", ERROR_URI, null);
 				continue;
@@ -1105,7 +1105,7 @@ public partial class RSEPostExtensions : ResoniteMod {
 
 				switch (currentState) {
 					case ButtonState.Idle:
-						menuItem.Label.Target.Value = "@{handle}";
+						menuItem.Label.Target.Value = $"@{handle}";
 						menuItem.Color.Value = currentColor;
 						break;
 					case ButtonState.Confirming:
