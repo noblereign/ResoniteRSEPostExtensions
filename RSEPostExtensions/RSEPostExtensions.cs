@@ -1203,12 +1203,12 @@ public partial class RSEPostExtensions : ResoniteMod {
 					});
 				} else {
 					if (postUrl != null) {
-						NotificationMessage.SpawnTextMessage($"Posted to Bluesky successfully!", RadiantUI_Constants.Hero.GREEN, NOTIF_DISTANCE, 2.5f, floatUpDistance: NOTIF_FLOATUP);
+						NotificationMessage.SpawnTextMessage($"Posted to Bluesky successfully!\n<size=60%>@{handle}", RadiantUI_Constants.Hero.GREEN, NOTIF_DISTANCE, 2.5f, floatUpDistance: NOTIF_FLOATUP);
 					} else {
 						if (currentWarning != null) {
-							NotificationMessage.SpawnTextMessage($"Couldn't post due to warning: {currentWarning}\nRetry the post to continue", RadiantUI_Constants.Hero.ORANGE, NOTIF_DISTANCE, 8f, floatUpDistance: NOTIF_FLOATUP);
+							NotificationMessage.SpawnTextMessage($"Couldn't post due to warning: {currentWarning}\nRetry the post to continue\n<size=60%>@{handle}", RadiantUI_Constants.Hero.ORANGE, NOTIF_DISTANCE, 8f, floatUpDistance: NOTIF_FLOATUP);
 						} else {
-							NotificationMessage.SpawnTextMessage($"Failed to post to Bluesky!", RadiantUI_Constants.Hero.RED, NOTIF_DISTANCE, 2.5f, floatUpDistance: NOTIF_FLOATUP);
+							NotificationMessage.SpawnTextMessage($"Failed to post to Bluesky!\n<size=60%>@{handle}", RadiantUI_Constants.Hero.RED, NOTIF_DISTANCE, 2.5f, floatUpDistance: NOTIF_FLOATUP);
 						}
 					}
 				}
